@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import ENV_CONFIG from "../config/env.config";
 
 const errorHandler = (
   error: any,
@@ -17,7 +18,8 @@ const errorHandler = (
     success,
     status,
     data: null,
-    stack: error?.stack ?? null,
+    details: error?.details ?? null,
+    stack: ENV_CONFIG.NODE_ENV === "development" ? error?.stack : null,
   });
 };
 
